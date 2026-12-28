@@ -105,3 +105,38 @@ test('first-client delivery stays available before optional maturation', async (
   await expect(page.getByRole('button', { name: 'Delivered', exact: true })).toBeDisabled()
   expect(await page.evaluate(() => window.__aquascapeQA.store.getState().profile.unlockedAssetIds)).toContain('vallisneria')
 })
+
+test('a delivered tank comes back as a saved tank after a reload', async ({ page }) => {
+  // Two scene boots on software-rendered CI.
+  test.setTimeout(90000)
+  await ready(page)
+  await page.evaluate(() => {
+    const qa = window.__aquascapeQA, workspace = qa.fixture('starter')
+    workspace.mode = 'studio'; workspace.elapsedSeconds = 29
+    for (let i = 0; i < 2; i++) workspace.tank.objects.push({ id: `extra-${i}`, assetId: 'cryptocoryne', position: [-.04 + i * .08, 0, .04], rotation: [0, 0, 0], scale: [1, 1, 1], plantedAt: 0 })
+    qa.store.getState().replaceWorkspace(workspace); qa.store.setState({ manualPaused: false })
+  })
+  // A real second of play leaves a recovery copy behind, as in a normal game.
+  await expect.poll(() => page.evaluate(async () => (await window.__aquascapeQA.persistence.loadRecovery())?.sourceWorkspaceId), { timeout: 13000 }).toBe('qa-starter')
+  await page.getByRole('button', { name: 'Client journal', exact: true }).click()
+  await page.getByRole('button', { name: /^Deliver ·/ }).click()
+  await expect(page.getByRole('button', { name: 'Delivered', exact: true })).toBeDisabled()
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Continue latest tank' })).toBeEnabled()
+  await expect(page.getByRole('button', { name: 'Restore recovery' })).toHaveCount(0)
+})
+
+test('the start card fits a low window and scrolls to its last button', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 640 })
+  await ready(page)
+  await page.evaluate(async () => {
+    const s = window.__aquascapeQA.store.getState()
+    await s.saveCurrentWorkspace(); s.setName('Not saved'); await s.saveRecoverySnapshot(); await s.loadRecovery(); s.setScreen('start')
+  })
+  await expect(page.getByRole('button', { name: 'Restore recovery' })).toBeVisible()
+  const box = (await page.locator('.start-card').boundingBox())!
+  expect(box.y).toBeGreaterThanOrEqual(0)
+  expect(box.y + box.height).toBeLessThanOrEqual(640)
+  await page.locator('.start-card').getByRole('button', { name: 'Settings' }).click()
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
+})

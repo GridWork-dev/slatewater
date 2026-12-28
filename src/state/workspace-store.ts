@@ -186,8 +186,11 @@ async function persistCommission(workspaceId: string, generation: number, commis
     const latest = get()
     if (latest.workspace.id !== workspaceId || workspaceGeneration !== generation) return
     if (workspaceEditRevision !== revision) continue
-    set((current) => current.workspace.id === workspaceId && workspaceGeneration === generation && workspaceEditRevision === revision ? { workspace: document, isDirty: true } : {})
+    set((current) => current.workspace.id === workspaceId && workspaceGeneration === generation && workspaceEditRevision === revision ? { workspace: document, isDirty: false } : {})
     recordWorkspaceEdit()
+    // The tank was just saved under its name, so an older recovery copy of it is not unsaved work.
+    const saved = workspaceEditRevision
+    try { await clearRecoveryForSavedWorkspace(document, () => get().workspace.id === workspaceId && workspaceEditRevision === saved && !get().recovery) } catch { /* The save succeeded; an extra recovery copy is harmless. */ }
     return
   }
 }

@@ -166,19 +166,5 @@ export function validatePlacement(tank: Workspace['tank'], object: ScapeObject, 
   return { object: fitted, valid: true, notice: 'Ready to place.' }
 }
 
-/** Substep collision sweep prevents a fast drag from passing through hardscape. */
-export function sweepPlacement(tank: Workspace['tank'], from: ScapeObject, desired: ScapeObject): PlacementResult {
-  const distance = Math.hypot(desired.position[0] - from.position[0], desired.position[1] - from.position[1], desired.position[2] - from.position[2])
-  let last = validatePlacement(tank, from, from.id)
-  for (let step = 1, total = Math.max(1, Math.ceil(distance / .012)); step <= total; step++) {
-    const t = step / total
-    const sample = { ...desired, position: from.position.map((value, axis) => value + (desired.position[axis] - value) * t) as ScapeObject['position'] }
-    const result = validatePlacement(tank, sample, from.id)
-    if (!result.valid) return { ...last, notice: result.notice }
-    last = result
-  }
-  return validatePlacement(tank, desired, from.id)
-}
-
 /** Synchronous authored-proxy query seam; mirrors the collider set passed to Rapier once its async WASM runtime is ready. */
 export const authoredColliderQuery = { intersects: (tank: Workspace['tank'], object: ScapeObject, ignoreId?: string) => placementOverlap(tank, { ...object, id: ignoreId ?? object.id }) }

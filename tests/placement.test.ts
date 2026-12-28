@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { createWorkspace, parseWorkspace } from '../src/domain/workspace'
-import { fitPlacement, objectBounds, placementOverlap, renderedPlantGrowth, validatePlacement, sweepPlacement } from '../src/editor/placement'
+import { fitPlacement, objectBounds, placementOverlap, renderedPlantGrowth, validatePlacement } from '../src/editor/placement'
 import { attachToSupport } from '../src/editor/attachments'
 import type { ScapeObject } from '../src/domain/types'
 import { placementQuery } from '../src/editor/rapier-placement-query'
@@ -23,15 +23,6 @@ describe('placement in glass bounds', () => {
     const fitted = fitPlacement(tank, plant)
     expect(fitted.scale).toEqual(plant.scale)
     expect(validatePlacement(tank, plant).valid).toBe(true)
-  })
-  it('stops a long drag at the last viable point instead of tunnelling through stone', () => {
-    const tank = createWorkspace().tank
-    const stone = tank.objects.find(o => o.assetId === 'river-stone')!
-    tank.objects = [stone]
-    const moving = { ...stone, id: 'moving', position: [.22, 0, -.02] as [number, number, number] }
-    const result = sweepPlacement(tank, moving, { ...moving, position: [-.22, 0, -.02] })
-    expect(result.valid).toBe(true)
-    expect(result.object.position[0]).toBeGreaterThan(-.22)
   })
   it('flags intersecting solid stones while allowing leaf envelopes to overlap when rhizomes clear', () => {
     const tank = createWorkspace().tank

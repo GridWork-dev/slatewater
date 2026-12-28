@@ -622,7 +622,7 @@ export function AppShell() {
             {storage}
           </p>
           {recovery && <div className="recovery-card">
-            <strong>Recover unfinished work</strong>
+            <strong>You left without saving</strong>
             <p>{recovery.workspace.name} · {savedAt(recovery.savedAt)}</p>
             <p>This recovery copy is separate from your named tanks. Restoring opens an unsaved draft.</p>
             <div className="recovery-actions">
@@ -661,7 +661,7 @@ export function AppShell() {
             </button>
           </div>
           <p className="tested-note">
-            For a computer with a mouse. Tested in Chrome, Firefox and Safari's engine (WebKit). It does not fit a phone.
+            Best on a computer with a mouse. It does not fit a phone.
           </p>
         </div>
         {startSettings && (

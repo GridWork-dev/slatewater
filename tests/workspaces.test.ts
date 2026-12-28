@@ -259,6 +259,27 @@ describe('commission progression', () => {
     expect(state.profile.portfolio.filter((entry) => entry.workspaceId === workspace.id)).toHaveLength(1)
   })
 
+  it('leaves a delivered tank saved, with no recovery copy to restore', async () => {
+    const workspace = createWorkspace(); workspace.id = testId('delivered-clean'); workspace.elapsedSeconds = 30
+    workspace.tank.objects.push(
+      { id: testId('clean-crypt-1'), assetId: 'cryptocoryne', position: [-0.04, 0, -0.03], rotation: [0, 0, 0], scale: [1, 1, 1], plantedAt: 0 },
+      { id: testId('clean-crypt-2'), assetId: 'cryptocoryne', position: [0.04, 0, 0.03], rotation: [0, 0, 0], scale: [1, 1, 1], plantedAt: 0 },
+    )
+    await saveProfile(createProfile())
+    useWorkspaceStore.getState().replaceWorkspace(workspace)
+    useWorkspaceStore.setState({ profile: createProfile(), recovery: null, isDirty: true })
+    await useWorkspaceStore.getState().saveRecoverySnapshot()
+    await expect(loadRecovery()).resolves.toMatchObject({ sourceWorkspaceId: workspace.id })
+
+    await useWorkspaceStore.getState().completeCommission()
+
+    expect(useWorkspaceStore.getState().isDirty).toBe(false)
+    await expect(loadWorkspace(workspace.id)).resolves.toEqual(useWorkspaceStore.getState().workspace)
+    await expect(loadRecovery()).resolves.toBeNull()
+    useWorkspaceStore.getState().setName('Changed after delivery')
+    expect(useWorkspaceStore.getState().isDirty).toBe(true)
+  })
+
   it('rejects sandbox submission and never completes a tank selected after the async save starts', async () => {
     const sandbox = createWorkspace('sandbox'); sandbox.id = testId('sandbox')
     useWorkspaceStore.getState().replaceWorkspace(sandbox)

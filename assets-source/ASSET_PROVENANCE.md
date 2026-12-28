@@ -15,7 +15,7 @@ downloaded models, photographs or third-party textures.
 
 The scripts build the shapes in Blender and paint the small textures pixel by pixel. Running them
 again with Blender 5.2.1 gives models with the same triangle counts, file sizes and bounds as the ones
-here. AI agents wrote the scripts under the owner's direction.
+here. AI agents wrote the scripts, under my direction.
 
 The look was planned with AI-generated concept pictures. They are not part of this repository, and
 nothing in the game was cut from them.

@@ -10,8 +10,7 @@ You shape the soil, place stones, driftwood, plants and a school of fish, then s
 viewing mode and watch the plants grow. One client asks for a tank for their reception desk. A
 sandbox lets you build whatever you like.
 
-**Status:** Archived. It is playable from start to finish, but it is a first version and no more
-work is planned.
+**Status:** Finished first version. You can play it from start to finish. No more work is planned.
 
 ## Run locally
 
@@ -19,6 +18,8 @@ You need [Node.js](https://nodejs.org) 22 (22.12 or later), 24 or 26, and a desk
 WebGL 2.
 
 ```sh
+git clone https://github.com/GridWork-dev/slatewater.git
+cd slatewater
 npm ci
 npm run dev
 ```
@@ -29,6 +30,12 @@ tanks are saved in your own browser.
 ## How to play
 
 ![Placing plants on the soil bed, then watching the finished tank](docs/media/clip.gif)
+
+**The first job, in about a minute:** New client tank, then **Edit** > **Plants**. Press **Place** on
+Cryptocoryne and click on free ground; do this twice, away from the stone and the wood. Press
+**Observe** and wait until the clock shows 0:30. Open **Brief** and press **Deliver**.
+
+The longer way:
 
 1. Pick **New client tank** or **New sandbox**.
 2. Press **Edit**. On the **Shelf**, choose an item and click in the tank, or drag it in.
@@ -86,10 +93,13 @@ Rapier checks for overlaps. The models are made by Blender scripts that are part
 - [Where every asset comes from](assets-source/ASSET_PROVENANCE.md)
 - [Sources for the real species](docs/species-references.md)
 
+The first line checks types, runs the unit tests and builds the game. The second checks the seven models.
+The third is needed once, before the browser tests.
+
 ```sh
-npm run check                    # types, unit tests, build
-npm run assets:check             # checks the seven models
-npx playwright install chromium  # once, before the browser tests
+npm run check
+npm run assets:check
+npx playwright install chromium
 npm run test:browser
 ```
 
@@ -98,7 +108,7 @@ npm run test:browser
 Built in September 2026 over about one day. This public repository starts from a clean snapshot, so
 the original commit history is not here.
 
-AI agents wrote much of the code, and the scripts that make the models, under the owner's direction.
+AI agents wrote most of the code, under my direction. That includes the scripts that make the models.
 
 ## Licence
 

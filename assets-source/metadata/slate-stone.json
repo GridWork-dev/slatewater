@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "assetId": "slate-stone",
+  "placementClass": "solid",
+  "contactAnchor": [0, 0, 0],
+  "burialM": 0.005,
+  "colliders": [{"type": "box", "center": [0, 0.035, 0], "halfExtents": [0.083, 0.035, 0.052]}]
+}

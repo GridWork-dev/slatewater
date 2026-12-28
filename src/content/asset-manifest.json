@@ -1,0 +1,494 @@
+{
+  "format": "glTF 2.0 binary (.glb)",
+  "upAxis": "+Y",
+  "units": "meters",
+  "compression": "none (decoder-free baseline)",
+  "pipeline": "Blender factory-startup source export, then glTF Transform dedup + prune",
+  "provenance": {
+    "author": "Project-original procedural Blender geometry and embedded palette textures",
+    "license": "MIT",
+    "source": "assets-source/blender/*.blend",
+    "details": "assets-source/ASSET_PROVENANCE.md"
+  },
+  "assets": [
+    {
+      "id": "anubias",
+      "file": "anubias.glb",
+      "bounds": {
+        "min": [
+          -0.1028178483247757,
+          0,
+          -0.06884043663740158
+        ],
+        "max": [
+          0.09645842015743256,
+          0.07304051425307989,
+          0.04930325970053673
+        ],
+        "dimensions": [
+          0.19927626848220825,
+          0.07304051425307989,
+          0.11814369633793831
+        ]
+      },
+      "primitives": 2,
+      "meshes": 2,
+      "materials": 2,
+      "textures": 1,
+      "triangles": 7272,
+      "bytes": 173896,
+      "placement": {
+        "version": 1,
+        "assetId": "anubias",
+        "placementClass": "attached",
+        "contactAnchor": [
+          0,
+          0,
+          0
+        ],
+        "burialM": 0,
+        "colliders": [
+          {
+            "type": "capsule",
+            "start": [
+              -0.075,
+              0,
+              0.012
+            ],
+            "end": [
+              0.072,
+              0.012,
+              0.01
+            ],
+            "radius": 0.01
+          }
+        ]
+      },
+      "pivot": "substrate base",
+      "notes": "Compact rhizome with thick oval leaves"
+    },
+    {
+      "id": "cryptocoryne",
+      "file": "cryptocoryne.glb",
+      "bounds": {
+        "min": [
+          -0.08189817517995834,
+          0,
+          -0.09313760697841644
+        ],
+        "max": [
+          0.09625490754842758,
+          0.0675497017800808,
+          0.08587636053562164
+        ],
+        "dimensions": [
+          0.17815308272838593,
+          0.0675497017800808,
+          0.17901396751403809
+        ]
+      },
+      "primitives": 2,
+      "meshes": 2,
+      "materials": 2,
+      "textures": 1,
+      "triangles": 7828,
+      "bytes": 182328,
+      "placement": {
+        "version": 1,
+        "assetId": "cryptocoryne",
+        "placementClass": "rooted",
+        "contactAnchor": [
+          0,
+          0,
+          0
+        ],
+        "burialM": 0.006,
+        "colliders": [
+          {
+            "type": "sphere",
+            "center": [
+              0,
+              0,
+              0.008
+            ],
+            "radius": 0.028
+          }
+        ]
+      },
+      "pivot": "substrate base",
+      "notes": "Wendtii-inspired broad crinkled green-bronze rosette"
+    },
+    {
+      "id": "vallisneria",
+      "file": "vallisneria.glb",
+      "bounds": {
+        "min": [
+          -0.07849245518445969,
+          0,
+          -0.07794328778982162
+        ],
+        "max": [
+          0.06595135480165482,
+          0.1960165959317237,
+          0.0739898532629013
+        ],
+        "dimensions": [
+          0.1444438099861145,
+          0.1960165959317237,
+          0.15193314105272293
+        ]
+      },
+      "primitives": 2,
+      "meshes": 2,
+      "materials": 2,
+      "textures": 1,
+      "triangles": 340,
+      "bytes": 27540,
+      "placement": {
+        "version": 1,
+        "assetId": "vallisneria",
+        "placementClass": "rooted",
+        "contactAnchor": [
+          0,
+          0,
+          0
+        ],
+        "burialM": 0.007,
+        "colliders": [
+          {
+            "type": "sphere",
+            "center": [
+              0,
+              0,
+              0.007
+            ],
+            "radius": 0.025
+          }
+        ]
+      },
+      "pivot": "substrate base",
+      "notes": "Long narrow curling ribbon leaves from a crown"
+    },
+    {
+      "id": "river-stone",
+      "file": "river-stone.glb",
+      "bounds": {
+        "min": [
+          -0.07560654963687706,
+          0,
+          -0.055132724890616214
+        ],
+        "max": [
+          0.07470714348373333,
+          0.08632253854072987,
+          0.05410741017392698
+        ],
+        "dimensions": [
+          0.15031369312061038,
+          0.08632253854072987,
+          0.10924013506454319
+        ]
+      },
+      "primitives": 3,
+      "meshes": 3,
+      "materials": 3,
+      "textures": 1,
+      "triangles": 9498,
+      "bytes": 197220,
+      "placement": {
+        "version": 1,
+        "assetId": "river-stone",
+        "placementClass": "solid",
+        "contactAnchor": [
+          0,
+          0,
+          0
+        ],
+        "burialM": 0.004,
+        "colliders": [
+          {
+            "type": "capsule",
+            "start": [
+              -0.028,
+              0.039,
+              -0.008
+            ],
+            "end": [
+              0.028,
+              0.039,
+              -0.008
+            ],
+            "radius": 0.039
+          },
+          {
+            "type": "capsule",
+            "start": [
+              -0.028,
+              0.039,
+              0.008
+            ],
+            "end": [
+              0.028,
+              0.039,
+              0.008
+            ],
+            "radius": 0.039
+          }
+        ]
+      },
+      "pivot": "substrate base",
+      "notes": "Rounded speckled river stone"
+    },
+    {
+      "id": "slate-stone",
+      "file": "slate-stone.glb",
+      "bounds": {
+        "min": [
+          -0.08271799606211117,
+          0,
+          -0.0505977884557678
+        ],
+        "max": [
+          0.08215404775809365,
+          0.0882708594916133,
+          0.05285085872284156
+        ],
+        "dimensions": [
+          0.16487204382020482,
+          0.0882708594916133,
+          0.10344864717860935
+        ]
+      },
+      "primitives": 3,
+      "meshes": 3,
+      "materials": 3,
+      "textures": 1,
+      "triangles": 1312,
+      "bytes": 78964,
+      "placement": {
+        "version": 1,
+        "assetId": "slate-stone",
+        "placementClass": "solid",
+        "contactAnchor": [
+          0,
+          0,
+          0
+        ],
+        "burialM": 0.005,
+        "colliders": [
+          {
+            "type": "box",
+            "center": [
+              0,
+              0.035,
+              0
+            ],
+            "halfExtents": [
+              0.083,
+              0.035,
+              0.052
+            ]
+          }
+        ]
+      },
+      "pivot": "substrate base",
+      "notes": "Layered dark slate stone"
+    },
+    {
+      "id": "driftwood",
+      "file": "driftwood.glb",
+      "bounds": {
+        "min": [
+          -0.14146585762500763,
+          0,
+          -0.05043218284845352
+        ],
+        "max": [
+          0.15712234377861023,
+          0.1674384600482881,
+          0.0394231416285038
+        ],
+        "dimensions": [
+          0.29858820140361786,
+          0.1674384600482881,
+          0.08985532447695732
+        ]
+      },
+      "primitives": 3,
+      "meshes": 3,
+      "materials": 3,
+      "textures": 1,
+      "triangles": 2464,
+      "bytes": 79176,
+      "placement": {
+        "version": 1,
+        "assetId": "driftwood",
+        "placementClass": "solid",
+        "contactAnchor": [
+          0,
+          0,
+          0
+        ],
+        "burialM": 0.004,
+        "colliders": [
+          {
+            "type": "capsule",
+            "start": [
+              -0.135,
+              0.008,
+              0.012
+            ],
+            "end": [
+              -0.065,
+              0.067,
+              -0.003
+            ],
+            "radius": 0.014
+          },
+          {
+            "type": "capsule",
+            "start": [
+              -0.065,
+              0.067,
+              -0.003
+            ],
+            "end": [
+              -0.012,
+              0.091,
+              -0.007
+            ],
+            "radius": 0.013
+          },
+          {
+            "type": "capsule",
+            "start": [
+              -0.012,
+              0.091,
+              -0.007
+            ],
+            "end": [
+              0.04,
+              0.082,
+              -0.004
+            ],
+            "radius": 0.012
+          },
+          {
+            "type": "capsule",
+            "start": [
+              0.04,
+              0.082,
+              -0.004
+            ],
+            "end": [
+              0.087,
+              0.049,
+              0.004
+            ],
+            "radius": 0.011
+          },
+          {
+            "type": "capsule",
+            "start": [
+              0.087,
+              0.049,
+              0.004
+            ],
+            "end": [
+              0.132,
+              0.008,
+              0.012
+            ],
+            "radius": 0.01
+          },
+          {
+            "type": "capsule",
+            "start": [
+              -0.073,
+              0.058,
+              -0.001
+            ],
+            "end": [
+              -0.104,
+              0.151,
+              -0.031
+            ],
+            "radius": 0.006
+          },
+          {
+            "type": "capsule",
+            "start": [
+              0.026,
+              0.084,
+              -0.005
+            ],
+            "end": [
+              0.111,
+              0.146,
+              0.039
+            ],
+            "radius": 0.006
+          },
+          {
+            "type": "capsule",
+            "start": [
+              0.072,
+              0.061,
+              0.001
+            ],
+            "end": [
+              0.157,
+              0.106,
+              -0.031
+            ],
+            "radius": 0.005
+          }
+        ]
+      },
+      "pivot": "substrate base",
+      "notes": "Wide tapering arch with roots and branches"
+    },
+    {
+      "id": "neon-tetra",
+      "file": "neon-tetra.glb",
+      "bounds": {
+        "min": [
+          -0.017000000923871994,
+          -0.004449999891221523,
+          -0.0044999998062849045
+        ],
+        "max": [
+          0.017000000923871994,
+          0.005549999885261059,
+          0.0044999998062849045
+        ],
+        "dimensions": [
+          0.03400000184774399,
+          0.009999999776482582,
+          0.008999999612569809
+        ]
+      },
+      "primitives": 2,
+      "meshes": 2,
+      "materials": 2,
+      "textures": 0,
+      "triangles": 1425,
+      "bytes": 63648,
+      "placement": {
+        "version": 1,
+        "assetId": "neon-tetra",
+        "placementClass": "school",
+        "contactAnchor": [
+          0,
+          0,
+          0
+        ],
+        "burialM": 0,
+        "colliders": []
+      },
+      "pivot": "body center",
+      "forward": "+X",
+      "notes": "Blue stripe, rear-only red stripe, translucent-style fins and eyes"
+    }
+  ]
+}

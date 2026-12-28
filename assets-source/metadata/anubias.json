@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "assetId": "anubias",
+  "placementClass": "attached",
+  "contactAnchor": [0, 0, 0],
+  "burialM": 0,
+  "colliders": [
+    {"type": "capsule", "start": [-0.075, 0, 0.012], "end": [0.072, 0.012, 0.01], "radius": 0.01}
+  ]
+}

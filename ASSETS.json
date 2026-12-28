@@ -1,0 +1,218 @@
+[
+  {
+    "path": "assets-source/blender/anubias.blend",
+    "sha256": "13b7bca2a61c0ae7e53a68da7ff8da11aaeebe9b7009ea400ae1727a0ea520d5",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "assets-source/blender/cryptocoryne.blend",
+    "sha256": "8f185eaeff8fa1331363cda780aec2e8b07e603272d41665c71dc62e5f69bed6",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "assets-source/blender/driftwood.blend",
+    "sha256": "f2c4a09cedc90fdb075b0da7043ecac203f466ecc2f9c0397f05b010bd60e8c5",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "assets-source/blender/environments/studio-room.blend",
+    "sha256": "26e3ea219d1f752bdc033d92048cdcede5fb2e7dd19fe0a22458976c7cd1fa12",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "assets-source/blender/neon-tetra.blend",
+    "sha256": "16621bd1d4523ba759f76f4b20f3661922217f114fd365242cf2d527dfe0cb0f",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "assets-source/blender/river-stone.blend",
+    "sha256": "8d56fc38a370823157a37cb8e13171e50e1bf975737145c69c43e759b825d4e3",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "assets-source/blender/slate-stone.blend",
+    "sha256": "2c2f301f33602f7903a2852526c219ca296d6d54075d7852b3a18db09a08a3aa",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "assets-source/blender/vallisneria.blend",
+    "sha256": "483791ded402b3c330c5e1809e53fadab4b7a7f57bbdda085c31de1ef6192cd0",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "docs/media/clip.gif",
+    "sha256": "2b69fc3c996a8ef2b05d604233301f7def85e048a0d43fd0fc8d144fa8fa0ebd",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "docs/media/edit.png",
+    "sha256": "7ec4e173cd3c87c998eb7cc6660d9d2eea3e2a0063c8ad9e22e909163134ec76",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "docs/media/growth.png",
+    "sha256": "41abd3a06537df9f49e5248ca0c90398e883ff02329a614c8c5d2a0a9474a581",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "docs/media/observe.png",
+    "sha256": "6d91a5812703724ea41696b7e5d410ff4bc73160ce41118b97428ca14090680b",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/anubias.glb",
+    "sha256": "c1ca017d857b79e25204a297aa8973e02ca2ec00472e26988b715b20dfd74a63",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/cryptocoryne.glb",
+    "sha256": "6de43e0b5e7b7b37e50cf1e12e7fc13032ea6d0be00fb84c0f3655a29a6dba1f",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/driftwood.glb",
+    "sha256": "86f4e2bb921e78d98fbc72d8141c1c304f52f8abb6f4892d79df5725c1e611c2",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/environments/studio-room.glb",
+    "sha256": "2848260121543f05b25ea313a98c986fc2588244ea50105c1d8a116849cb2c52",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/neon-tetra.glb",
+    "sha256": "1c196a3a9ab1025cc69ce1e6bddce80e285e5f7ad7ef0c2d4a715bc18eacdc51",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/river-stone.glb",
+    "sha256": "20d036db42ea8d2fd71b3d94c26134a59c417881a768e3b89a442c78142578d1",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/slate-stone.glb",
+    "sha256": "59c97128f3dbe98f75a4206672822d751021ca33293b1645b2342d9f12b35d7e",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/thumbnails/anubias.png",
+    "sha256": "963fe99555cede3d1f0546cf1cf78094ce90bfa8d366bde21499bc247087cef6",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/thumbnails/cryptocoryne.png",
+    "sha256": "e46d9f4c1f2f3df0e275fbc0ca2f7959e90f823c9f517a7e919ae90d3e3c8e3e",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/thumbnails/driftwood.png",
+    "sha256": "20d3a95bc2d681b82b97f11c278508c48be7f2d98013ec762d712d4d4fda9f6a",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/thumbnails/neon-tetra.png",
+    "sha256": "2def0cce6c6dc1ed55274bb83f7e83f0825415c05b3e135b1aed096792b6a81e",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/thumbnails/river-stone.png",
+    "sha256": "101c8e9037375678c218afefd53a50d81c88f8ef899f67ff0e42a69456cefb46",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/thumbnails/slate-stone.png",
+    "sha256": "106f3be110511d8cd2882ff64a46a0a153e7327b5c8719077f274d2b9979ac43",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/thumbnails/vallisneria.png",
+    "sha256": "d331535f42ff22ea7cde33b9b7554fd764df658584401615cf625c29b951ade7",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  },
+  {
+    "path": "public/assets/vallisneria.glb",
+    "sha256": "7d9fd1422c83b7363f3e4ad0aa3f07758b034d18ac0e39666f6c2b941aa4616f",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Gemini review agent",
+    "reviewedOn": "2026-12-27"
+  }
+]

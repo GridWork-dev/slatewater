@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "assetId": "cryptocoryne",
+  "placementClass": "rooted",
+  "contactAnchor": [0, 0, 0],
+  "burialM": 0.006,
+  "colliders": [
+    {"type": "sphere", "center": [0, 0, 0.008], "radius": 0.028}
+  ]
+}

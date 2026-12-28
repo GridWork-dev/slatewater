@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "assetId": "neon-tetra",
+  "placementClass": "school",
+  "contactAnchor": [0, 0, 0],
+  "burialM": 0,
+  "colliders": []
+}

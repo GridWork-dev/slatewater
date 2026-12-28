@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "assetId": "vallisneria",
+  "placementClass": "rooted",
+  "contactAnchor": [0, 0, 0],
+  "burialM": 0.007,
+  "colliders": [
+    {"type": "sphere", "center": [0, 0, 0.007], "radius": 0.025}
+  ]
+}

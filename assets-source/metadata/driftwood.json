@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "assetId": "driftwood",
+  "placementClass": "solid",
+  "contactAnchor": [0, 0, 0],
+  "burialM": 0.004,
+  "colliders": [
+    {"type": "capsule", "start": [-0.135, 0.008, 0.012], "end": [-0.065, 0.067, -0.003], "radius": 0.014},
+    {"type": "capsule", "start": [-0.065, 0.067, -0.003], "end": [-0.012, 0.091, -0.007], "radius": 0.013},
+    {"type": "capsule", "start": [-0.012, 0.091, -0.007], "end": [0.040, 0.082, -0.004], "radius": 0.012},
+    {"type": "capsule", "start": [0.040, 0.082, -0.004], "end": [0.087, 0.049, 0.004], "radius": 0.011},
+    {"type": "capsule", "start": [0.087, 0.049, 0.004], "end": [0.132, 0.008, 0.012], "radius": 0.010},
+    {"type": "capsule", "start": [-0.073, 0.058, -0.001], "end": [-0.104, 0.151, -0.031], "radius": 0.006},
+    {"type": "capsule", "start": [0.026, 0.084, -0.005], "end": [0.111, 0.146, 0.039], "radius": 0.006},
+    {"type": "capsule", "start": [0.072, 0.061, 0.001], "end": [0.157, 0.106, -0.031], "radius": 0.005}
+  ]
+}

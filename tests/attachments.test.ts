@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { attachToSupport, carryAttachments, detachFromSupport, resolveAttachmentPose, stepObjectScale } from '../src/editor/attachments'
+import { getSubstrateHeight } from '../src/editor/terrain'
 import { createWorkspace, parseWorkspace } from '../src/domain/workspace'
 import { placementQuery } from '../src/editor/rapier-placement-query'
 import { useWorkspaceStore } from '../src/state/workspace-store'
@@ -45,6 +46,8 @@ describe('support attachments', () => {
     expect(secondCarry[0].supportPosition).toEqual(attachedChild.supportPosition)
     expect(secondCarry[1].supportPosition).toEqual(attachedGrandchild.supportPosition)
     expect(resolveAttachmentPose(workspace.tank, secondCarry[1]).position).not.toEqual(grandchildWorld.position)
+    const childPose = resolveAttachmentPose(workspace.tank, secondCarry[0])
+    close(secondCarry[0].position[1], childPose.position[1] - getSubstrateHeight(workspace.tank, secondCarry[0].position[0], secondCarry[0].position[2]))
     expect(secondCarry.every((object) => Number.isFinite(object.position[1]))).toBe(true)
   })
 

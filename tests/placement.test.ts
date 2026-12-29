@@ -16,6 +16,9 @@ describe('placement in glass bounds', () => {
     const result = validatePlacement(tank, { ...original, position: [4, 0, -4], rotation: [0, Math.PI / 4, 0], scale: originalScale })
     expect(result.valid).toBe(false)
     expect(result.object.scale).toEqual(originalScale)
+    const tooWide = validatePlacement(tank, { ...object('wide', 'anubias', [0, 0, 0]), scale: [3.2, 1, 1] })
+    expect(tooWide.valid).toBe(false)
+    expect(tooWide.notice).toContain('cannot fit')
   })
   it('clamps normal-height plants below the waterline while retaining their scale', () => {
     const tank = createWorkspace().tank

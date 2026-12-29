@@ -49,6 +49,7 @@ describe('workspace persistence', () => {
     await saveWorkspace(good)
     const invalid = { ...good, tank: { ...good.tank, objects: [{ ...good.tank.objects[0], scale: [Infinity, 1, 1] }] } }
     await expect(saveWorkspace(invalid as typeof good)).rejects.toThrow()
+    expect(() => parseWorkspace({ ...good, name: '   ' })).toThrow(/blank/i)
     await expect(loadWorkspace(good.id)).resolves.toEqual(good)
   })
 
@@ -149,8 +150,13 @@ describe('active tank simulation', () => {
     useWorkspaceStore.setState({ manualPaused: false }); useWorkspaceStore.getState().tick(2)
     expect(useWorkspaceStore.getState().workspace.elapsedSeconds).toBe(0.5)
     expect(otherTank.elapsedSeconds).toBe(0)
-    useWorkspaceStore.setState({ interactionMode: 'observe' }); useWorkspaceStore.getState().placeObject('river-stone', [0, 0, 0])
-    useWorkspaceStore.getState().tick(0.5); useWorkspaceStore.getState().undo()
+    useWorkspaceStore.getState().setName('Before undo')
+    expect(useWorkspaceStore.getState().canUndo).toBe(true)
+    useWorkspaceStore.setState({ interactionMode: 'observe' })
+    useWorkspaceStore.getState().tick(0.5)
+    expect(useWorkspaceStore.getState().workspace.elapsedSeconds).toBe(1)
+    useWorkspaceStore.getState().undo()
+    expect(useWorkspaceStore.getState().workspace.name).toBe(workspace.name)
     expect(useWorkspaceStore.getState().workspace.elapsedSeconds).toBe(1)
   })
 
@@ -160,6 +166,16 @@ describe('active tank simulation', () => {
     for (let step = 0; step < 100; step += 1) depleted = advanceAquarium(depleted, 60)
     expect(depleted.care.health).toBe(40)
     expect(depleted.care.status).toBe('stressed')
+    const tendedStressed = tendAquarium(depleted)
+    expect(tendedStressed.care.health).toBe(75)
+    expect(tendedStressed.care.status).toBe('healthy')
+    expect(tendedStressed.care.lastTendedAt).toBe(depleted.elapsedSeconds)
+
+    let aquaristDepleted = createWorkspace(); aquaristDepleted.careMode = 'aquarist'
+    for (let step = 0; step < 100; step += 1) aquaristDepleted = advanceAquarium(aquaristDepleted, 60)
+    expect(aquaristDepleted.care.health).toBe(0)
+    expect(aquaristDepleted.care.status).toBe('lost')
+
     const aquarist = { ...createWorkspace(), careMode: 'aquarist' as const, care: { health: 0, status: 'lost' as const, lastTendedAt: 0 } }
     const tended = tendAquarium(aquarist)
     const switched = { ...tended, careMode: 'relaxed' as const }
@@ -287,11 +303,20 @@ describe('commission progression', () => {
 
   it('requires a valid scene and stores one global reward per workspace', async () => {
     const workspace = createWorkspace(); workspace.id = testId('commission'); workspace.elapsedSeconds = 30
+    const singleSpecies = structuredClone(workspace)
+    singleSpecies.tank.objects.push(
+      { id: testId('anub-1'), assetId: 'anubias', position: [-0.04, 0, -0.03], rotation: [0, 0, 0], scale: [1, 1, 1], plantedAt: 0 },
+      { id: testId('anub-2'), assetId: 'anubias', position: [0.04, 0, 0.03], rotation: [0, 0, 0], scale: [1, 1, 1], plantedAt: 0 },
+    )
+    expect(evaluateCommission(singleSpecies).ready).toBe(false)
     workspace.tank.objects.push(
       { id: testId('crypt-1'), assetId: 'cryptocoryne', position: [-0.04, 0, -0.03], rotation: [0, 0, 0], scale: [1, 1, 1], plantedAt: 0 },
       { id: testId('crypt-2'), assetId: 'cryptocoryne', position: [0.04, 0, 0.03], rotation: [0, 0, 0], scale: [1, 1, 1], plantedAt: 0 },
     )
+    expect(evaluateCommission({ ...workspace, elapsedSeconds: 10 }).ready).toBe(false)
+    expect(evaluateCommission({ ...workspace, care: { health: 50, status: 'stressed', lastTendedAt: 0 } }).bonus.met).toBe(false)
     expect(evaluateCommission(workspace).ready).toBe(true)
+    expect(evaluateCommission(workspace).bonus.met).toBe(true)
     useWorkspaceStore.getState().replaceWorkspace(workspace)
     useWorkspaceStore.setState({ profile: createProfile() })
     await useWorkspaceStore.getState().completeCommission()
@@ -324,7 +349,12 @@ describe('commission progression', () => {
   })
 
   it('rejects sandbox submission and never completes a tank selected after the async save starts', async () => {
-    const sandbox = createWorkspace('sandbox'); sandbox.id = testId('sandbox')
+    const sandbox = createWorkspace('sandbox'); sandbox.id = testId('sandbox'); sandbox.elapsedSeconds = 30
+    sandbox.tank.objects.push(
+      { id: testId('sandbox-crypt-1'), assetId: 'cryptocoryne', position: [-0.04, 0, -0.03], rotation: [0, 0, 0], scale: [1, 1, 1], plantedAt: 0 },
+      { id: testId('sandbox-crypt-2'), assetId: 'cryptocoryne', position: [0.04, 0, 0.03], rotation: [0, 0, 0], scale: [1, 1, 1], plantedAt: 0 },
+    )
+    expect(evaluateCommission(sandbox).ready).toBe(true)
     useWorkspaceStore.getState().replaceWorkspace(sandbox)
     useWorkspaceStore.setState({ profile: createProfile() })
     await useWorkspaceStore.getState().completeCommission()

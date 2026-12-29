@@ -25,6 +25,10 @@ describe('v3 substrate documents', () => {
     const raised = applySubstrateBrush(workspace.tank, 0, 0, 'raise', 0.05, 0.01)
     const terrainTank = { ...workspace.tank, substrate: raised }
     expect(getSubstrateHeight(terrainTank, 0, 0)).toBeGreaterThan(getSubstrateHeight(workspace.tank, 0, 0))
+    const lowered = applySubstrateBrush(terrainTank, 0, 0, 'lower', 0.05, 0.02)
+    expect(getSubstrateHeight({ ...workspace.tank, substrate: lowered }, 0, 0)).toBeLessThan(getSubstrateHeight(workspace.tank, 0, 0))
+    const smoothed = applySubstrateBrush(terrainTank, 0, 0, 'smooth', 0.05, 0.01)
+    expect(getSubstrateHeight({ ...workspace.tank, substrate: smoothed }, 0, 0)).toBeLessThan(getSubstrateHeight(terrainTank, 0, 0))
     expect(workspace.tank.objects).toEqual(originalObjects)
     const mound = createSubstratePreset(workspace.tank, 'mound')
     expect(mound.heights[Math.floor(mound.rows / 2) * mound.columns + Math.floor(mound.columns / 2)]).toBeGreaterThan(mound.heights[0])

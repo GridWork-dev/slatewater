@@ -1,6 +1,8 @@
 import { z } from 'zod'
 import type { Profile, ScapeObject, Substrate, Vec3, Workspace, WorkspaceMode } from './types'
 
+z.config({ jitless: true })
+
 const MAX_NAME_LENGTH = 100
 const MAX_IDENTIFIER_LENGTH = 200
 const MAX_VECTOR_COMPONENT = 10_000

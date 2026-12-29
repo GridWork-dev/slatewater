@@ -1,6 +1,8 @@
 import { createStore, get, set } from 'idb-keyval'
 import { z } from 'zod'
 
+z.config({ jitless: true })
+
 export interface PhotoFrame {
   position: number[]; quaternion: number[]; fov: number; aspect: number; zoom: number
   width: number; height: number

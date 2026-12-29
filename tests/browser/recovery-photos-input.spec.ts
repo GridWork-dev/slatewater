@@ -139,4 +139,62 @@ test('the start card fits a low window and scrolls to its last button', async ({
   expect(box.y + box.height).toBeLessThanOrEqual(640)
   await page.locator('.start-card').getByRole('button', { name: 'Settings' }).click()
   await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
+
+  // Without WebGL 2, the notice and start card never overlap and remain reachable from 320 to 1280 wide and 320 to 844 tall.
+  const noWebglContext = await page.context().browser()!.newContext()
+  const noWebgl = await noWebglContext.newPage()
+  await noWebgl.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...args: unknown[]) {
+      return type === 'webgl2' ? null : (getContext as (this: HTMLCanvasElement, ...rest: unknown[]) => unknown).call(this, type, ...args)
+    } as typeof getContext
+  })
+  try {
+    for (const [width, height] of [[320, 568], [360, 640], [390, 844], [568, 320], [667, 375], [844, 390], [1280, 800]] as const) {
+      await noWebgl.setViewportSize({ width, height })
+      await noWebgl.goto('/')
+      await expect(noWebgl.locator('.scene-message')).toBeVisible()
+      const layout = await noWebgl.evaluate(() => {
+        const msg = document.querySelector('.scene-message')!
+        const card = document.querySelector('.start-card')!
+        const mr = msg.getBoundingClientRect()
+        const cr = card.getBoundingClientRect()
+        const overlapX = Math.min(mr.right, cr.right) - Math.max(mr.left, cr.left)
+        const overlapY = Math.min(mr.bottom, cr.bottom) - Math.max(mr.top, cr.top)
+        const lines: Array<{ overlapsCard: boolean; uncovered: boolean }> = []
+        for (const el of msg.querySelectorAll('strong, p')) {
+          const range = document.createRange()
+          range.selectNodeContents(el)
+          for (const rect of range.getClientRects()) {
+            const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
+            lines.push({
+              overlapsCard: rect.right > cr.left && rect.left < cr.right && rect.bottom > cr.top && rect.top < cr.bottom,
+              uncovered: Boolean(hit && msg.contains(hit)),
+            })
+          }
+        }
+        return {
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+          msgTop: mr.top,
+          overlapArea: overlapX > 0 && overlapY > 0 ? overlapX * overlapY : 0,
+          lines,
+        }
+      })
+      expect(layout.scrollWidth).toBeLessThanOrEqual(layout.innerWidth)
+      expect(layout.msgTop).toBeGreaterThanOrEqual(0)
+      expect(layout.overlapArea).toBe(0)
+      expect(layout.lines.length).toBeGreaterThan(0)
+      for (const line of layout.lines) {
+        expect(line.overlapsCard).toBe(false)
+        expect(line.uncovered).toBe(true)
+      }
+      const settingsButton = noWebgl.locator('.start-card').getByRole('button', { name: 'Settings' })
+      await settingsButton.scrollIntoViewIfNeeded()
+      await settingsButton.click()
+      await expect(noWebgl.getByRole('heading', { name: 'Settings' })).toBeVisible()
+    }
+  } finally {
+    await noWebglContext.close()
+  }
 })

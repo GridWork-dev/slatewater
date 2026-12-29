@@ -50,3 +50,41 @@
     left: 74%;
   }
 }
+@media (max-width: 1240px), (max-height: 760px) {
+  .start-shell:has(.scene-message) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    overflow-y: auto;
+    background: var(--room-fallback);
+  }
+  .start-shell:has(.scene-message) .world-stage,
+  .start-shell:has(.scene-message) .game-viewport,
+  .start-shell:has(.scene-message) .scene-message,
+  .start-shell:has(.scene-message) .start-card {
+    position: static;
+    inset: auto;
+    top: auto;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: 100%;
+    height: auto;
+    max-width: 29rem;
+    max-height: none;
+    flex: 0 0 auto;
+  }
+  .start-shell:has(.scene-message) .world-stage {
+    overflow: visible;
+  }
+  .start-shell:has(.scene-message) .settings-drawer {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+  }
+}

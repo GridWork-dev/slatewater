@@ -6,17 +6,20 @@ const key = 'aquascape-render-quality'
 const buildViewKey = 'aquascape-build-view'
 const editRoomKey = 'aquascape-edit-room-visible'
 function initialQuality(): RenderQuality {
-  try { return localStorage.getItem(key) === 'reduced' ? 'reduced' : 'standard' }
+  if (typeof window === 'undefined') return 'standard'
+  try { return window.localStorage.getItem(key) === 'reduced' ? 'reduced' : 'standard' }
   catch { return 'standard' }
 }
 function initialBuildView(): BuildView {
+  if (typeof window === 'undefined') return 'angled'
   try {
-    const value = localStorage.getItem(buildViewKey)
+    const value = window.localStorage.getItem(buildViewKey)
     return value === 'top' || value === 'front' || value === 'side' ? value : 'angled'
   } catch { return 'angled' }
 }
 function initialEditRoomVisible() {
-  try { return localStorage.getItem(editRoomKey) === 'true' } catch { return false }
+  if (typeof window === 'undefined') return false
+  try { return window.localStorage.getItem(editRoomKey) === 'true' } catch { return false }
 }
 export const useRenderSettings = create<{
   quality: RenderQuality

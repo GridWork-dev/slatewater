@@ -36,7 +36,7 @@ function readTheme(): Theme { if (typeof window === 'undefined') return 'light';
 function writeTheme(theme: Theme) { if (typeof window === 'undefined') return; try { window.localStorage.setItem(themeStorageKey, theme) } catch { /* Storage is optional. */ } }
 function readUiScale(): 1 | 1.15 | 1.3 { if (typeof window === 'undefined') return 1.15; try { const value = window.localStorage.getItem(uiScaleStorageKey); return value === '1' ? 1 : value === '1.3' ? 1.3 : 1.15 } catch { return 1.15 } }
 function writeUiScale(uiScale: 1 | 1.15 | 1.3) { if (typeof window === 'undefined') return; try { window.localStorage.setItem(uiScaleStorageKey, String(uiScale)) } catch { /* Storage is optional. */ } }
-function readPixelSize(): 2 | 3 | 4 { try { const value = localStorage.getItem(pixelSizeStorageKey); return value === '3' ? 3 : value === '4' ? 4 : 2 } catch { return 2 } }
+function readPixelSize(): 2 | 3 | 4 { if (typeof window === 'undefined') return 2; try { const value = window.localStorage.getItem(pixelSizeStorageKey); return value === '3' ? 3 : value === '4' ? 4 : 2 } catch { return 2 } }
 function now(): string { return new Date().toISOString() }
 function changed(workspace: Workspace, patch: Partial<Workspace>): Workspace { return { ...workspace, ...patch, updatedAt: now() } }
 function cloneWorkspace(workspace: Workspace): Workspace { return structuredClone(workspace) }

@@ -168,6 +168,49 @@ describe('active tank simulation', () => {
     const plant = switched.tank.objects.find((object) => object.assetId === 'anubias')!
     expect(plantGrowth({ ...switched, elapsedSeconds: 2_000 }, plant)).toBe(0.6)
   })
+
+  it('recomputes non-lost care status across mode switches, undo, redo, live ticks, and saves', async () => {
+    for (const [health, aquaristStatus, relaxedStatus] of [[20, 'sick', 'stressed'], [29, 'sick', 'stressed'], [30, 'stressed', 'stressed'], [65, 'healthy', 'healthy'], [0, 'lost', 'lost']] as const) {
+      const base = { ...createWorkspace(), id: testId(`care-${health}`), careMode: 'aquarist' as const, care: { health, status: aquaristStatus, lastTendedAt: 17 } }
+      useWorkspaceStore.getState().replaceWorkspace(base)
+      useWorkspaceStore.getState().setCareMode('relaxed')
+      expect(useWorkspaceStore.getState().workspace.care).toEqual({ health, status: relaxedStatus, lastTendedAt: 17 })
+      useWorkspaceStore.getState().undo()
+      expect(useWorkspaceStore.getState().workspace.careMode).toBe('aquarist')
+      expect(useWorkspaceStore.getState().workspace.care).toEqual({ health, status: aquaristStatus, lastTendedAt: 17 })
+      useWorkspaceStore.getState().redo()
+      expect(useWorkspaceStore.getState().workspace.careMode).toBe('relaxed')
+      expect(useWorkspaceStore.getState().workspace.care).toEqual({ health, status: relaxedStatus, lastTendedAt: 17 })
+    }
+
+    const ticked = { ...createWorkspace(), id: testId('care-redo-tick'), careMode: 'aquarist' as const, care: { health: 20, status: 'sick' as const, lastTendedAt: 17 } }
+    useWorkspaceStore.getState().replaceWorkspace(ticked)
+    useWorkspaceStore.getState().setCareMode('relaxed')
+    useWorkspaceStore.getState().undo()
+    useWorkspaceStore.setState({ screen: 'play', interactionMode: 'observe', station: null, manualPaused: false, pageVisible: true, gestureActive: false })
+    useWorkspaceStore.getState().tick(0.25)
+    const liveCare = useWorkspaceStore.getState().workspace.care
+    expect(liveCare.status).toBe('sick')
+    expect(liveCare.health).toBeLessThan(20)
+    useWorkspaceStore.getState().redo()
+    expect(useWorkspaceStore.getState().workspace.careMode).toBe('relaxed')
+    expect(useWorkspaceStore.getState().workspace.care).toEqual({ health: liveCare.health, status: 'stressed', lastTendedAt: 17 })
+    await useWorkspaceStore.getState().saveCurrentWorkspace()
+    const reopened = await loadWorkspace(ticked.id)
+    expect(reopened?.careMode).toBe('relaxed')
+    expect(reopened?.care).toEqual({ health: liveCare.health, status: 'stressed', lastTendedAt: 17 })
+
+    const lostOnTick = { ...createWorkspace(), id: testId('care-lost-tick'), careMode: 'aquarist' as const, care: { health: 0.001, status: 'sick' as const, lastTendedAt: 17 } }
+    useWorkspaceStore.getState().replaceWorkspace(lostOnTick)
+    useWorkspaceStore.getState().setCareMode('relaxed')
+    useWorkspaceStore.getState().undo()
+    useWorkspaceStore.setState({ screen: 'play', interactionMode: 'observe', station: null, manualPaused: false, pageVisible: true, gestureActive: false })
+    useWorkspaceStore.getState().tick(0.5)
+    expect(useWorkspaceStore.getState().workspace.care.status).toBe('lost')
+    useWorkspaceStore.getState().redo()
+    expect(useWorkspaceStore.getState().workspace.careMode).toBe('relaxed')
+    expect(useWorkspaceStore.getState().workspace.care.status).toBe('lost')
+  })
 })
 
 describe('commission progression', () => {

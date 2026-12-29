@@ -7,7 +7,7 @@ import { evaluateCommission } from '../content/commission'
 import { createProfile, createWorkspace, MAX_TANK_OBJECTS } from '../domain/workspace'
 import type { CareMode, Profile, ScapeObject, SubstrateMaterial, Theme, Vec3, Workspace, WorkspaceMode } from '../domain/types'
 import { clearRecoveryForSavedWorkspace, discardRecovery, loadProfile, loadRecovery, saveProfile, saveRecovery, saveWorkspace, type RecoverySnapshot } from '../persistence/workspaces'
-import { advanceAquarium, tendAquarium } from '../simulation/aquarium'
+import { advanceAquarium, careStatus, tendAquarium } from '../simulation/aquarium'
 import { gestureDraft } from '../editor/gesture-draft'
 
 const themeStorageKey = 'aquascape-theme'
@@ -169,10 +169,13 @@ function clearHistory() { undoStack.length = 0; redoStack.length = 0 }
 function capture(workspace: Workspace) { undoStack.push(cloneWorkspace(workspace)); if (undoStack.length > HISTORY_LIMIT) undoStack.shift(); redoStack.length = 0 }
 /** Undo only restores the scene/editor surface; active-tank life always keeps moving forward. */
 function restoreEditorSnapshot(snapshot: Workspace, living: Workspace): Workspace {
-  return { ...snapshot, elapsedSeconds: living.elapsedSeconds, care: living.care, commission: living.commission, updatedAt: now() }
+  const care = living.care.status === 'lost' || snapshot.careMode === living.careMode
+    ? living.care
+    : { ...living.care, status: careStatus(living.care.health, snapshot.careMode) }
+  return { ...snapshot, elapsedSeconds: living.elapsedSeconds, care, commission: living.commission, updatedAt: now() }
 }
 function cancelSnapshot(snapshot: Workspace, living: Workspace): Workspace {
-  if (snapshot.elapsedSeconds === living.elapsedSeconds && JSON.stringify(snapshot.care) === JSON.stringify(living.care) && JSON.stringify(snapshot.commission) === JSON.stringify(living.commission)) return snapshot
+  if (snapshot.careMode === living.careMode && snapshot.elapsedSeconds === living.elapsedSeconds && JSON.stringify(snapshot.care) === JSON.stringify(living.care) && JSON.stringify(snapshot.commission) === JSON.stringify(living.commission)) return snapshot
   return { ...restoreEditorSnapshot(snapshot, living), updatedAt: living.updatedAt }
 }
 async function persistCommission(workspaceId: string, generation: number, commission: Workspace['commission'], fallback: Workspace, set: (partial: Partial<WorkspaceStore> | ((state: WorkspaceStore) => Partial<WorkspaceStore>)) => void, get: () => WorkspaceStore): Promise<void> {
@@ -213,7 +216,7 @@ export const useWorkspaceStore = create<WorkspaceStore>((set, get) => {
       editorChange((workspace) => changed(workspace, { mode, tank: unavailable.length ? { ...workspace.tank, objects: workspace.tank.objects.filter((object) => !unavailable.some((blocked) => blocked.id === object.id)) } : workspace.tank }))
       if (unavailable.length) set({ notice: 'Locked items were removed from this career tank.' })
     },
-    setCareMode: (careMode) => editorChange((workspace) => changed(workspace, { careMode, care: workspace.care.status === 'lost' ? workspace.care : workspace.care })),
+    setCareMode: (careMode) => editorChange((workspace) => changed(workspace, { careMode, care: workspace.care.status === 'lost' ? workspace.care : { ...workspace.care, status: careStatus(workspace.care.health, careMode) } })),
     replaceWorkspace: (workspace) => { workspaceGeneration += 1; recordWorkspaceEdit(); editGesture = null; gestureDraft.clear(); clearHistory(); set({ workspace, isDirty: false, selectedId: null, placementAssetId: null, selectedSurface: null, editorTool: 'select', gestureActive: false, canUndo: false, canRedo: false, notice: '' }) },
     resetWorkspace: (mode = 'studio') => { workspaceGeneration += 1; recordWorkspaceEdit(); editGesture = null; gestureDraft.clear(); clearHistory(); set({ workspace: createWorkspace(mode), isDirty: false, selectedId: null, placementAssetId: null, selectedSurface: null, editorTool: 'select', gestureActive: false, interactionMode: 'observe', station: null, screen: 'play', sessionStarted: true, canUndo: false, canRedo: false, notice: '' }) },
     markSaved: () => set({ isDirty: false }),

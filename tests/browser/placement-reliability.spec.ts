@@ -158,3 +158,28 @@ test('legacy mature plant rendering stays inside the tank without rewriting its 
   expect(result.top).toBeLessThanOrEqual(result.limit + 1e-4)
   expect(result.scale).toBeLessThan(1.15)
 })
+
+test('Scale buttons shrink and grow an attached plant on a scaled support', async ({ page }) => {
+  await readyEditor(page)
+  await page.evaluate(() => {
+    const qa = window.__aquascapeQA
+    const workspace = qa.fixture('starter')
+    const item = (id: string, assetId: string, position: [number, number, number], size = 1) => ({ id, assetId, position, rotation: [0, 0, 0] as [number, number, number], scale: [size, size, size] as [number, number, number], plantedAt: 0 })
+    workspace.tank.objects = [item('support', 'river-stone', [0, 0, 0], 2), item('plant', 'anubias', [0, .1, 0], .8)]
+    qa.store.getState().replaceWorkspace(workspace)
+    qa.store.getState().attachObject('plant', 'support')
+    qa.store.getState().selectObject('plant')
+    qa.store.setState({ screen: 'play', interactionMode: 'edit', station: null, manualPaused: true, sessionStarted: true })
+  })
+  const worldScale = () => page.evaluate(() => {
+    const tank = window.__aquascapeQA.store.getState().workspace.tank
+    const parent = tank.objects.find((o) => o.id === 'support')!
+    const plant = tank.objects.find((o) => o.id === 'plant')!
+    return plant.scale[0] * parent.scale[0]
+  })
+  expect(await worldScale()).toBeCloseTo(0.8, 5)
+  await page.getByRole('button', { name: 'Scale −', exact: true }).click()
+  expect(await worldScale()).toBeCloseTo(0.7, 5)
+  await page.getByRole('button', { name: 'Scale +', exact: true }).click()
+  expect(await worldScale()).toBeCloseTo(0.8, 5)
+})

@@ -21,6 +21,7 @@ import {
   useWorkspaceStore,
 } from "../state/workspace-store";
 import { canManipulateScape } from "../state/input-permissions";
+import { stepObjectScale } from "../editor/attachments";
 import { PhotoJournal } from "./PhotoJournal";
 import "./styles.css";
 
@@ -777,8 +778,9 @@ export function AppShell() {
               <button
                 type="button"
                 onClick={() => {
-                  const v = Math.max(0.5, selected.scale[0] - 0.1);
-                  transformObject(selected.id, { scale: [v, v, v] });
+                  transformObject(selected.id, {
+                    scale: stepObjectScale(workspace.tank, selected, -0.1),
+                  });
                 }}
               >
                 Scale −
@@ -786,8 +788,9 @@ export function AppShell() {
               <button
                 type="button"
                 onClick={() => {
-                  const v = Math.min(2, selected.scale[0] + 0.1);
-                  transformObject(selected.id, { scale: [v, v, v] });
+                  transformObject(selected.id, {
+                    scale: stepObjectScale(workspace.tank, selected, 0.1),
+                  });
                 }}
               >
                 Scale +

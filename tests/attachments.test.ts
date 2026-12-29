@@ -1,6 +1,10 @@
-import { describe, expect, it } from 'vitest'
-import { attachToSupport, carryAttachments, detachFromSupport, resolveAttachmentPose } from '../src/editor/attachments'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { attachToSupport, carryAttachments, detachFromSupport, resolveAttachmentPose, stepObjectScale } from '../src/editor/attachments'
 import { createWorkspace, parseWorkspace } from '../src/domain/workspace'
+import { placementQuery } from '../src/editor/rapier-placement-query'
+import { useWorkspaceStore } from '../src/state/workspace-store'
+
+beforeAll(async () => { await placementQuery.ready() })
 
 const close = (actual: number, expected: number) => expect(actual).toBeCloseTo(expected, 7)
 const poseClose = (actual: ReturnType<typeof resolveAttachmentPose>, expected: ReturnType<typeof resolveAttachmentPose>) => {
@@ -64,5 +68,69 @@ describe('support attachments', () => {
     expect(() => parseWorkspace(partial)).toThrow(/provided together/i)
     const duplicate = structuredClone(workspace); duplicate.tank.objects[2].id = duplicate.tank.objects[1].id
     expect(() => parseWorkspace(duplicate)).toThrow(/unique/i)
+  })
+
+  it('steps attached scale directionally across 0.5x, 1x, and 2x supports, limits, out-of-range children, undo, and redo', () => {
+    const setup = (supportScale: number, childScale: number, height = 0.08, depth = 0) => {
+      const workspace = createWorkspace('sandbox')
+      const parent = { id: 'stone', assetId: 'river-stone', position: [0, 0, 0] as [number, number, number], rotation: [0, 0, 0] as [number, number, number], scale: [supportScale, supportScale, supportScale] as [number, number, number], plantedAt: 0 }
+      const child = { id: 'plant', assetId: 'anubias', position: [0, height, depth] as [number, number, number], rotation: [0, 0, 0] as [number, number, number], scale: [childScale, childScale, childScale] as [number, number, number], plantedAt: 0 }
+      workspace.tank.objects = [parent, attachToSupport(workspace.tank, child, parent)]
+      useWorkspaceStore.getState().replaceWorkspace(parseWorkspace(workspace))
+    }
+    const worldScale = () => {
+      const tank = useWorkspaceStore.getState().workspace.tank
+      return resolveAttachmentPose(tank, tank.objects.find((item) => item.id === 'plant')!).scale[0]
+    }
+    const step = (delta: number) => {
+      const tank = useWorkspaceStore.getState().workspace.tank
+      const plant = tank.objects.find((item) => item.id === 'plant')!
+      useWorkspaceStore.getState().transformObject(plant.id, { scale: stepObjectScale(tank, plant, delta) })
+    }
+
+    for (const supportScale of [0.5, 1, 2]) {
+      for (const [start, delta, limit] of [[0.55, -0.1, 0.5], [1.95, 0.1, 2]] as const) {
+        setup(supportScale, start)
+        step(delta)
+        expect(worldScale()).toBeCloseTo(limit, 6)
+        useWorkspaceStore.getState().undo()
+        expect(worldScale()).toBeCloseTo(start, 6)
+        useWorkspaceStore.getState().redo()
+        expect(worldScale()).toBeCloseTo(limit, 6)
+        const atLimit = useWorkspaceStore.getState().workspace
+        step(delta)
+        expect(useWorkspaceStore.getState().workspace).toBe(atLimit)
+      }
+    }
+
+    // Child pushed below 0.5x by shrinking support: Scale - does nothing, Scale + moves toward 0.5x.
+    setup(1, 0.8)
+    useWorkspaceStore.getState().transformObject('stone', { scale: [0.5, 0.5, 0.5] })
+    expect(worldScale()).toBeCloseTo(0.4, 6)
+    const belowLimit = useWorkspaceStore.getState().workspace
+    step(-0.1)
+    expect(useWorkspaceStore.getState().workspace).toBe(belowLimit)
+    expect(worldScale()).toBeCloseTo(0.4, 6)
+    step(0.1)
+    expect(worldScale()).toBeCloseTo(0.5, 6)
+    useWorkspaceStore.getState().undo()
+    expect(worldScale()).toBeCloseTo(0.4, 6)
+    useWorkspaceStore.getState().redo()
+    expect(worldScale()).toBeCloseTo(0.5, 6)
+
+    // Child pushed above 2x by growing support: Scale + does nothing, Scale - moves toward 2x.
+    setup(1, 1.04, 0.035, 0.0115)
+    useWorkspaceStore.getState().transformObject('stone', { scale: [2, 2, 2] })
+    expect(worldScale()).toBeCloseTo(2.08, 6)
+    const aboveLimit = useWorkspaceStore.getState().workspace
+    step(0.1)
+    expect(useWorkspaceStore.getState().workspace).toBe(aboveLimit)
+    expect(worldScale()).toBeCloseTo(2.08, 6)
+    step(-0.1)
+    expect(worldScale()).toBeCloseTo(1.98, 6)
+    useWorkspaceStore.getState().undo()
+    expect(worldScale()).toBeCloseTo(2.08, 6)
+    useWorkspaceStore.getState().redo()
+    expect(worldScale()).toBeCloseTo(1.98, 6)
   })
 })

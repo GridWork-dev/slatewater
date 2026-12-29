@@ -283,6 +283,7 @@ export const useWorkspaceStore = create<WorkspaceStore>((set, get) => {
       if ((partial.position && !validVector(partial.position)) || (partial.rotation && !validVector(partial.rotation)) || (partial.scale && (!validVector(partial.scale) || partial.scale.some((value) => value <= 0 || value > 4)))) { set({ notice: 'Use finite values within the tank controls.' }); return }
       if (!get().workspace.tank.objects.some((object) => object.id === id)) return
       const current = get().workspace.tank.objects.find((object) => object.id === id)!
+      if (partial.position === undefined && partial.rotation === undefined && partial.scale !== undefined && partial.scale.every((value, index) => value === current.scale[index])) return
       const tank = get().workspace.tank
       const free = current.supportId ? detachFromSupport(tank, current) : current
       const desired = { ...free, ...partial, position: partial.position ? boundedPosition(tank, partial.position) : free.position,

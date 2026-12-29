@@ -113,3 +113,15 @@ export function detachFromSupport(tank: Workspace['tank'], child: ScapeObject): 
   delete detached.supportId; delete detached.supportPosition; delete detached.supportRotation
   return detached
 }
+
+/** Steps an object's displayed scale in the direction of `delta` without crossing [min, max] or reversing. */
+export function stepObjectScale(tank: Workspace['tank'], object: ScapeObject, delta: number, min = 0.5, max = 2): Vec3 {
+  const current = resolveAttachmentPose(tank, object).scale[0]
+  if (current <= 0 || delta === 0) return [...object.scale]
+  const next = delta < 0
+    ? (current <= min + 1e-9 ? current : Math.max(min, current + delta))
+    : (current >= max - 1e-9 ? current : Math.min(max, current + delta))
+  if (next === current) return [...object.scale]
+  const factor = next / current
+  return object.scale.map((value) => value * factor) as Vec3
+}
